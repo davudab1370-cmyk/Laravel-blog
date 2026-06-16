@@ -6,11 +6,22 @@
 </head>
 <body class="bg-light">
     <nav class="navbar navbar-dark bg-dark mb-4">
-        <div class="container">
-            <a class="navbar-brand" href="/posts">📝 Laravel Blog</a>
-            <a href="/posts/create" class="btn btn-success btn-sm">+ New Post</a>
+    <div class="container">
+        <a class="navbar-brand" href="/posts">📝 Laravel Blog</a>
+        <div>
+            @auth
+                <a href="/posts/create" class="btn btn-success btn-sm me-2">+ New Post</a>
+                <form method="POST" action="/logout" style="display:inline">
+                    @csrf
+                    <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
+                </form>
+            @else
+                <a href="/login" class="btn btn-outline-light btn-sm me-2">Login</a>
+                <a href="/register" class="btn btn-light btn-sm">Register</a>
+            @endauth
         </div>
-    </nav>
+    </div>
+</nav>
 
     <div class="container">
         <h2 class="mb-4">All Posts</h2>
