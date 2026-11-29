@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 
 use App\Models\Post;
 
+use App\Http\Requests\PostRequest;
+
 class PageController extends Controller
 {
     public function about()
@@ -34,14 +36,9 @@ class PageController extends Controller
     return view('create');
 }
 
-public function store(Request $request)
+public function store(PostRequest $request)
 {
-    Post::create([
-        'title' => $request->title,
-        'body' => $request->body,
-        'author' => $request->author,
-    ]);
-    
+    Post::create($request->validated());
     return redirect('/posts');
 }
 
@@ -57,15 +54,10 @@ public function destroy($id)
     return redirect('/posts');
 }
 
-public function update(Request $request, $id)
+public function update(PostRequest $request, $id)
 {
     $post = Post::findOrFail($id);
-    $post->update([
-        'title' => $request->title,
-        'body' => $request->body,
-        'author' => $request->author,
-    ]);
-    
+    $post->update($request->validated());
     return redirect('/posts');
 }
 }
