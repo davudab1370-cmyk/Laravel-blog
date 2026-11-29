@@ -38,7 +38,7 @@ class PageController extends Controller
 
 public function store(PostRequest $request)
 {
-    Post::create($request->validated());
+    auth()->user()->posts()->create($request->validated());
     return redirect('/posts');
 }
 
