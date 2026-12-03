@@ -32,13 +32,7 @@
                             <div class="text-danger">{{ $message }}</div>
                         @enderror
                     </div>
-                    <div class="mb-3">
-                        <label class="form-label">Author</label>
-                        <input type="text" name="author" class="form-control" value="{{ old('author') }}">
-                        @error('author')
-                            <div class="text-danger">{{ $message }}</div>
-                        @enderror
-                    </div>
+                    
                     <button type="submit" class="btn btn-success">Create Post</button>
                     <a href="/posts" class="btn btn-secondary">Cancel</a>
                 </form>
