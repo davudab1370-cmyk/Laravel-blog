@@ -34,14 +34,18 @@
                     </h5>
                     <p class="card-text">{{ $post->body }}</p>
                     <small class="text-muted">By: {{ $post->author }}</small>
-                    <div class="mt-2">
-                        <a href="/posts/{{ $post->id }}/edit" class="btn btn-sm btn-warning">Edit</a>
-                        <form method="POST" action="/posts/{{ $post->id }}" style="display:inline">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">Delete</button>
-                        </form>
-                    </div>
+                      <div class="mt-2">
+                       @can('update', $post)
+                       <a href="/posts/{{ $post->id }}/edit" class="btn btn-sm btn-warning">Edit</a>
+                       @endcan
+                       @can('delete', $post)
+                          <form method="POST" action="/posts/{{ $post->id }}" style="display:inline">
+                       @csrf
+                       @method('DELETE')
+                         <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">Delete</button>
+                         </form>
+                          @endcan
+                        </div>
                 </div>
             </div>
         @endforeach
