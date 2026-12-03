@@ -8,6 +8,8 @@ use App\Models\Post;
 
 use App\Http\Requests\PostRequest;
 
+use Illuminate\Support\Facades\Gate;
+
 class PageController extends Controller
 {
     public function about()
@@ -45,19 +47,23 @@ public function store(PostRequest $request)
 public function edit($id)
 {
     $post = Post::findOrFail($id);
+    Gate::authorize('update', $post);
     return view('edit', compact('post'));
-}
-
-public function destroy($id)
-{
-    Post::findOrFail($id)->delete();
-    return redirect('/posts');
 }
 
 public function update(PostRequest $request, $id)
 {
     $post = Post::findOrFail($id);
+    Gate::authorize('update', $post);
     $post->update($request->validated());
+    return redirect('/posts');
+}
+
+public function destroy($id)
+{
+    $post = Post::findOrFail($id);
+    Gate::authorize('delete', $post);
+    $post->delete();
     return redirect('/posts');
 }
 }
